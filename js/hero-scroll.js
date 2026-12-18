@@ -235,6 +235,80 @@
   }).observe(stage);
 
   addEventListener('scroll', wake, { passive: true });
+
+  /* ---- One scroll opens the hero ----
+     Inside the opening stretch (from the top of the page to where the content has
+     appeared), a single scroll down glides the page to the end of the opening, and a
+     single scroll up glides back to the top. Further input is ignored until the glide
+     ends and the trackpad or wheel has been still for a moment, so momentum doesn't
+     carry on into the next section. Dragging the scrollbar still scrubs as before. */
+  const GLIDE_SECONDS = 1.6;
+  const SETTLE_MS = 220;  // quiet time after a glide before scrolling is handed back
+  let glide = 0;          // requestAnimationFrame id while gliding
+  let lockedUntil = 0;
+  let touchY = null;
+
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+  function openingEnd() {
+    const distance = hero.offsetHeight - layout.height - layout.after;
+    return hero.offsetTop + Math.max(0, distance);
+  }
+
+  function glideTo(y) {
+    const from = scrollY;
+    const startAt = performance.now();
+    cancelAnimationFrame(glide);
+    const step = (now) => {
+      const t = Math.min(1, (now - startAt) / (GLIDE_SECONDS * 1000));
+      scrollTo(0, from + (y - from) * easeInOut(t));
+      lockedUntil = now + SETTLE_MS;
+      glide = t < 1 ? requestAnimationFrame(step) : 0;
+    };
+    glide = requestAnimationFrame(step);
+  }
+
+  // Returns true when the input was taken over (or swallowed) by the glide.
+  function steer(direction) {
+    if (!hero.classList.contains('is-ready') || !layout) return false;
+    if (glide || performance.now() < lockedUntil) {
+      lockedUntil = performance.now() + SETTLE_MS;
+      return true;
+    }
+    const top = hero.offsetTop;
+    const end = openingEnd();
+    const y = scrollY;
+    if (direction > 0 && y >= top - 1 && y < end - 1) glideTo(end);
+    else if (direction < 0 && y > top + 1 && y <= end + 1) glideTo(top);
+    else return false;
+    return true;
+  }
+
+  addEventListener('wheel', (event) => {
+    if (event.ctrlKey || !event.deltaY) return; // leave pinch-zoom alone
+    if (steer(Math.sign(event.deltaY))) event.preventDefault();
+  }, { passive: false });
+
+  addEventListener('touchstart', (event) => {
+    touchY = event.touches.length === 1 ? event.touches[0].clientY : null;
+  }, { passive: true });
+
+  addEventListener('touchmove', (event) => {
+    if (touchY === null) return;
+    // React to the very first movement: once the browser starts scrolling by itself,
+    // it no longer lets the page cancel the swipe
+    const moved = touchY - event.touches[0].clientY;
+    if (!moved) return;
+    if (steer(Math.sign(moved)) && event.cancelable) event.preventDefault();
+  }, { passive: false });
+
+  addEventListener('keydown', (event) => {
+    if (event.target.closest('input, textarea, select, button, [contenteditable]')) return;
+    const down = ['ArrowDown', 'PageDown', ' '].includes(event.key) && !event.shiftKey;
+    const up = ['ArrowUp', 'PageUp'].includes(event.key) || (event.key === ' ' && event.shiftKey);
+    if ((down || up) && steer(down ? 1 : -1)) event.preventDefault();
+  });
+
   reducedMotion.addEventListener('change', () => (reducedMotion.matches ? stop() : start()));
   start();
 })();
