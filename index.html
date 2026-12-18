@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Headloaders Media Productions | Complete Branding, Online &amp; Offline</title>
+  <meta name="description" content="Headloaders is a full-service creative agency that brings together strategy, design, media and production to build brands that stand out.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Before first paint: use the scroll version unless the visitor asks for less motion
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('hero-scroll');
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/hero-scroll.js" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/usp-scroll.js" defer></script>
+  <script src="js/why-scroll.js" defer></script>
+  <script src="js/work-scroll.js" defer></script>
+  <script src="js/brands-scroll.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body id="top">
+  <main>
+    <div class="hero" data-frames="assets/images/hero-camera" data-frame-count="121">
+      <div class="hero__stage">
+        <div class="hero__glow" aria-hidden="true"></div>
+        <picture class="hero__camera">
+          <source media="(max-width: 860px)" srcset="assets/images/hero-camera/mobile/001.webp">
+          <img src="assets/images/hero-camera/desktop/001.webp" width="1174" height="782" alt="" fetchpriority="high">
+        </picture>
+        <canvas class="hero__canvas" aria-hidden="true"></canvas>
+        <div class="hero__shade" aria-hidden="true"></div>
+
+        <div class="hero__opening">
+          <p class="hero__opening-title">
+            <span class="hero__line">Let’s Build</span>
+            <span class="hero__line"><em>Your Brand.</em></span>
+          </p>
+          <div class="bar" aria-hidden="true"></div>
+        </div>
+
+        <header class="site-header">
+          <a class="site-header__logo" href="/" aria-label="Headloaders Media Productions, home">
+            <img src="assets/images/logo-primary.png" width="619" height="142" alt="">
+          </a>
+          <a class="site-header__contact" href="mailto:hello@headloaders.in">hello@headloaders.in</a>
+        </header>
+
+        <div class="hero__content">
+          <div class="hero__lead">
+            <h1 class="hero__title">
+              <span class="hero__line">Be the Brand</span>
+              <span class="hero__line"><em>They Scroll Back To.</em></span>
+            </h1>
+            <div class="bar" aria-hidden="true"></div>
+          </div>
+          <div class="hero__details">
+            <p class="hero__subheadline">Content Made for the Digital World</p>
+            <p class="hero__text">We plan, shoot and share content people remember. One creative team across Kerala, India and the UAE.</p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="mailto:hello@headloaders.in?subject=New%20project">
+                Start a project
+                <svg class="button__icon button__icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
+              </a>
+              <a class="button button--secondary" href="tel:+919567947333">
+                <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 1.900.7 2.800a1.500 1.500 0 0 1-.3 1.600L8.200 9.900a14 14 0 0 0 5.900 5.900l1.200-1.200a1.500 1.500 0 0 1 1.600-.3c.9.3 1.800.6 2.800.7a1.500 1.500 0 0 1 1.300 1.500z" /></svg>
+                Call +91 95679 47333
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our USP stays in place while the lens opens over it -->
+    <div class="usp-to-why">
+      <section class="usp" aria-labelledby="usp-title">
+        <div class="usp__inner">
+          <div class="usp__header">
+            <h2 class="usp__title" id="usp-title">Our <em>USP.</em></h2>
+            <div class="bar" aria-hidden="true"></div>
+            <p class="usp__subheadline">Complete Branding&nbsp;— Online &amp; Offline</p>
+          </div>
+
+          <div class="usp__cards">
+            <article class="usp__card">
+              <svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M11 32V13a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v19" /><path pathLength="1" d="M5 32h38l-2.200 4.600A2.500 2.500 0 0 1 38.500 38h-29a2.500 2.500 0 0 1-2.300-1.400z" /></svg>
+              <h3 class="usp__card-title">Digital Branding</h3>
+              <p class="usp__card-text">Strategy, content, marketing and online growth.</p>
+            </article>
+            <span class="usp__plus" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14" /></svg></span>
+            <article class="usp__card">
+              <svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M14 17V6h20v11" /><path pathLength="1" d="M14 34h-4a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-4" /><path pathLength="1" d="M14 28h20v14H14z" /><path pathLength="1" d="M20 35h8" /><path pathLength="1" d="M35 23h1" /></svg>
+              <h3 class="usp__card-title">Offline Branding</h3>
+              <p class="usp__card-text">Print, signage, store &amp; office branding.</p>
+            </article>
+            <span class="usp__plus" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14" /></svg></span>
+            <article class="usp__card">
+              <svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 11h21a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4z" /><path pathLength="1" d="M33 21l11-6v18l-11-6" /><path pathLength="1" d="M15 18.500v11l9-5.500z" /></svg>
+              <h3 class="usp__card-title">Media Production</h3>
+              <p class="usp__card-text">Photo, video and creative content production.</p>
+            </article>
+          </div>
+
+          <ul class="usp__points" role="list">
+            <li class="usp__point">
+              <svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M24 6 43 16 24 26 5 16z" /><path pathLength="1" d="M5 24l19 10 19-10" /><path pathLength="1" d="M5 32l19 10 19-10" /></svg>
+              <span>End-to-End <span class="usp__nowrap">Solutions</span></span>
+            </li>
+            <li class="usp__point">
+              <svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M24 8a7 7 0 1 1 0 14 7 7 0 1 1 0-14z" /><path pathLength="1" d="M12 40v-4a9 9 0 0 1 9-9h6a9 9 0 0 1 9 9v4z" /><path pathLength="1" d="M12.500 12a5.500 5.500 0 0 0 0 11" /><path pathLength="1" d="M35.500 12a5.500 5.500 0 0 1 0 11" /><path pathLength="1" d="M4 36v-2a7 7 0 0 1 5-6.700" /><path pathLength="1" d="M44 36v-2a7 7 0 0 0-5-6.700" /></svg>
+              <span>Creative <span class="usp__nowrap">Team</span></span>
+            </li>
+            <li class="usp__point">
+              <svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M27 5 10 27h12l-2 16 18-23H25z" /></svg>
+              <span>Faster <span class="usp__nowrap">Execution</span></span>
+            </li>
+            <li class="usp__point">
+              <svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 33h7v9H6z" /><path pathLength="1" d="M20 27h7v15h-7z" /><path pathLength="1" d="M34 21h7v21h-7z" /><path pathLength="1" d="M6 23l11-9 7 5L40 6" /><path pathLength="1" d="M31 6h9v9" /></svg>
+              <span>Result-Driven <span class="usp__nowrap">Approach</span></span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="why" aria-labelledby="why-title">
+        <div class="why__track">
+          <div class="why__stage">
+            <svg class="why__lens" aria-hidden="true" focusable="false">
+              <circle class="why__lens-gap" cx="50%" cy="50%" r="0" />
+              <circle class="why__ring" cx="50%" cy="50%" r="0" />
+              <circle class="why__ring" cx="50%" cy="50%" r="0" />
+              <circle class="why__ring why__ring--outer" cx="50%" cy="50%" r="0" />
+            </svg>
+            <div class="why__panel">
+              <div class="why__inner">
+                <div class="why__lead">
+                  <h2 class="why__title" id="why-title">
+                    <span class="why__line">Why</span>
+                    <em class="why__line why__outline">Us?<span class="why__fill" aria-hidden="true">Us?</span></em>
+                  </h2>
+                  <div class="bar" aria-hidden="true"></div>
+                </div>
+                <p class="why__text">A creative and reliable partner for brands that want strategy, design and real results.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="why__reasons">
+          <ul class="why__list" role="list">
+            <li class="why__reason">
+              <h3 class="why__reason-title">All-in-One Partner</h3>
+              <p class="why__reason-text">From brand strategy to production and offline branding&nbsp;— under one roof.</p>
+            </li>
+            <li class="why__reason">
+              <h3 class="why__reason-title">Experienced Team</h3>
+              <p class="why__reason-text">A multidisciplinary team of creatives, marketers and producers.</p>
+            </li>
+            <li class="why__reason">
+              <h3 class="why__reason-title">Creative &amp; Strategic</h3>
+              <p class="why__reason-text">Ideas that look great, communicate clearly and deliver results.</p>
+            </li>
+            <li class="why__reason">
+              <h3 class="why__reason-title">Quality Focused</h3>
+              <p class="why__reason-text">Detail-driven execution with a strong brand perspective.</p>
+            </li>
+            <li class="why__reason">
+              <h3 class="why__reason-title">Results Oriented</h3>
+              <p class="why__reason-text">Creative solutions that build visibility, engagement and business growth.</p>
+            </li>
+            <li class="why__reason">
+              <h3 class="why__reason-title">A True Partner</h3>
+              <p class="why__reason-text">We work with you, not just for you&nbsp;— with transparency, commitment and care.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="work" aria-labelledby="work-title">
+      <div class="work__track">
+        <div class="work__stage">
+          <div class="work__header">
+            <h2 class="work__title" id="work-title">Our <em>Work.</em></h2>
+            <div class="bar" aria-hidden="true"></div>
+            <p class="work__text">Product campaigns and branding we have created for our clients.</p>
+          </div>
+
+          <ol class="work__ribbon" role="list">
+            <li class="work__item">
+              <figure class="work__card">
+                <img src="assets/images/work/abc-group-tap.webp" width="355" height="346" alt="ABC Group social post: a chrome tap in a forest pool, headed The Art of Stylish Simplicity." loading="lazy" decoding="async">
+                <figcaption><span class="work__client">ABC Group</span><span class="work__type">Tiles, baths &amp; kitchens</span></figcaption>
+              </figure>
+            </li>
+            <li class="work__item">
+              <figure class="work__card">
+                <img src="assets/images/work/bebeto-window.webp" width="478" height="480" alt="Bebeto social post: a wooden window frame standing in a green landscape." loading="lazy" decoding="async">
+                <figcaption><span class="work__client">Bebeto</span><span class="work__type">Doors &amp; windows</span></figcaption>
+              </figure>
+            </li>
+            <li class="work__item">
+              <figure class="work__card work__card--tall">
+                <img src="assets/images/work/aneikas-perfume.webp" width="494" height="616" alt="Aneikas Perfumes post: the Whisper perfume bottle on a stone in warm red light." loading="lazy" decoding="async">
+                <figcaption><span class="work__client">Aneikas</span><span class="work__type">Perfumes</span></figcaption>
+              </figure>
+            </li>
+            <li class="work__item">
+              <figure class="work__card">
+                <img src="assets/images/work/majlis-soup.webp" width="355" height="346" alt="Majlis Restaurant post: a black bowl of chicken soup with fresh herbs and lemon." loading="lazy" decoding="async">
+                <figcaption><span class="work__client">Majlis</span><span class="work__type">Restaurant</span></figcaption>
+              </figure>
+            </li>
+            <li class="work__item">
+              <figure class="work__card">
+                <img src="assets/images/work/shopprix-ifthar.webp" width="359" height="376" alt="Shopprix Ifthar Night post: a cartoon chef beside a copper pot of Thalassery dum biryani." loading="lazy" decoding="async">
+                <figcaption><span class="work__client">Shopprix</span><span class="work__type">Ifthar Night</span></figcaption>
+              </figure>
+            </li>
+            <li class="work__item">
+              <figure class="work__card">
+                <img src="assets/images/work/kayalum-kadalum.webp" width="378" height="396" alt="Kayalum Kadalum Happy Hours post: a plate of chicken biryani under an alarm clock, 25 percent off." loading="lazy" decoding="async">
+                <figcaption><span class="work__client">Kayalum Kadalum</span><span class="work__type">Restaurant</span></figcaption>
+              </figure>
+            </li>
+            <li class="work__item">
+              <figure class="work__card">
+                <img src="assets/images/work/abcademy-book.webp" width="378" height="370" alt="Abcademy Kerala Day post: an open book and a fountain pen lying on a forest canopy." loading="lazy" decoding="async">
+                <figcaption><span class="work__client">Abcademy</span><span class="work__type">Education</span></figcaption>
+              </figure>
+            </li>
+            <li class="work__item">
+              <figure class="work__card">
+                <img src="assets/images/work/abc-experia-card.webp" width="700" height="590" alt="ABC Experia business card in deep green with a gold line pattern, resting on grey stone." loading="lazy" decoding="async">
+                <figcaption><span class="work__client">ABC Experia</span><span class="work__type">Stationery</span></figcaption>
+              </figure>
+            </li>
+          </ol>
+
+          <div class="work__progress" aria-hidden="true">
+            <span class="work__count"><span class="work__current">01</span> / 08</span>
+            <span class="work__meter"><span class="work__meter-fill"></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="brands" aria-labelledby="brands-title">
+      <div class="brands__header">
+        <h2 class="brands__title" id="brands-title">Brands We’ve <em>Worked With.</em></h2>
+        <div class="bar" aria-hidden="true"></div>
+        <p class="brands__text">From hospitality and travel to retail, interiors and education: some of the brands we’ve helped build, launch and grow.</p>
+      </div>
+
+      <div class="brands__frame">
+        <div class="brands__screen">
+          <div class="brands__row">
+            <ul class="brands__track" role="list">
+              <li class="brands__item"><img src="assets/images/brands/dasom.png" width="203" height="42" alt="Dasom Lounge" loading="lazy" decoding="async"></li>
+              <li class="brands__item"><img src="assets/images/brands/abc.png" width="99" height="67" alt="ABC Group" loading="lazy" decoding="async"></li>
+              <li class="brands__item"><img src="assets/images/brands/vdad.png" width="175" height="69" alt="Vdad Holidays" loading="lazy" decoding="async"></li>
+              <li class="brands__item"><img src="assets/images/brands/granitogres.png" width="206" height="42" alt="Granitogres" loading="lazy" decoding="async"></li>
+              <li class="brands__item"><img src="assets/images/brands/kite.png" width="174" height="69" alt="Kite Institute of Aviation &amp; Hospitality" loading="lazy" decoding="async"></li>
+              <li class="brands__item"><img src="assets/images/brands/majlis.png" width="170" height="66" alt="Majlis Restaurant" loading="lazy" decoding="async"></li>
+            </ul>
+          </div>
+          <div class="brands__row brands__row--reverse">
+            <ul class="brands__track" role="list">
+              <li class="brands__item"><img src="assets/images/brands/abc-my-home.png" width="205" height="39" alt="ABC My Home" loading="lazy" decoding="async"></li>
+              <li class="brands__item"><img src="assets/images/brands/azyan.png" width="206" height="61" alt="Azyan Digital Marketing" loading="lazy" decoding="async"></li>
+              <li class="brands__item"><img src="assets/images/brands/arp-wedding.png" width="127" height="67" alt="ARP Wedding Company" loading="lazy" decoding="async"></li>
+              <li class="brands__item"><img src="assets/images/brands/aneikas.png" width="206" height="51" alt="Aneikas Perfumes" loading="lazy" decoding="async"></li>
+              <li class="brands__item"><img src="assets/images/brands/kayalum-kadalum.png" width="146" height="67" alt="Kayalum Kadalum" loading="lazy" decoding="async"></li>
+              <li class="brands__item"><img src="assets/images/brands/direct-keys.png" width="205" height="35" alt="Direct Keys" loading="lazy" decoding="async"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <svg class="contact__arcs" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+        <path class="contact__arc contact__arc--outer" pathLength="1" d="M0 40 A560 560 0 0 1 560 600" />
+        <path class="contact__arc" pathLength="1" d="M0 150 A450 450 0 0 1 450 600" />
+        <path class="contact__arc" pathLength="1" d="M0 260 A340 340 0 0 1 340 600" />
+      </svg>
+
+      <div class="contact__inner">
+        <div class="contact__speaker">
+          <div class="contact__figure">
+          <svg class="contact__bubble" viewBox="0 0 700 400" role="img" aria-labelledby="contact-bubble-text">
+            <g class="contact__sparks">
+              <path pathLength="1" d="M594 64 L604 16" />
+              <path pathLength="1" d="M622 86 L658 52" />
+              <path pathLength="1" d="M634 118 L680 104" />
+            </g>
+            <path class="contact__cloud" d="M94 156 A71 71 0 0 1 193 94 A94 94 0 0 1 349 72 A93 93 0 0 1 501 99 A67 67 0 0 1 592 165 A48 48 0 0 1 586 244 A71 71 0 0 1 487 306 A94 94 0 0 1 331 328 A93 93 0 0 1 179 301 Q150 345 70 384 Q128 330 128 296 A40 40 0 0 1 88 235 A48 48 0 0 1 94 156Z" />
+            <text class="contact__say" id="contact-bubble-text" x="340" y="200" text-anchor="middle" dominant-baseline="central">Let’s talk!</text>
+          </svg>
+          <img class="contact__character" src="assets/images/contact/character.webp" width="610" height="792" alt="" loading="lazy" decoding="async">
+            <p class="contact__caption">One of the founders</p>
+          </div>
+        </div>
+
+        <div class="contact__panel">
+          <h2 class="contact__title" id="contact-title">Start Your <em>Project.</em></h2>
+          <div class="bar" aria-hidden="true"></div>
+          <p class="contact__text">Tell us a little about you and what your brand needs. We’ll get back to you soon.</p>
+
+          <form class="contact__form" novalidate>
+            <div class="field">
+              <label class="field__label" for="contact-name">Name</label>
+              <input class="field__input" id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
+              <p class="field__error" id="contact-name-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contact-phone">Phone number</label>
+              <input class="field__input" id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="contact-phone-error">
+              <p class="field__error" id="contact-phone-error" hidden></p>
+            </div>
+
+            <fieldset class="field field--choices" aria-describedby="contact-region-error">
+              <legend class="field__label">Region</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="region" value="Kerala" required><span>Kerala</span></label>
+                <label class="choice"><input type="radio" name="region" value="Rest of India"><span>Rest of India</span></label>
+                <label class="choice"><input type="radio" name="region" value="UAE"><span>UAE</span></label>
+                <label class="choice"><input type="radio" name="region" value="Somewhere else"><span>Somewhere else</span></label>
+              </div>
+              <p class="field__error" id="contact-region-error" hidden></p>
+            </fieldset>
+
+            <fieldset class="field field--choices" aria-describedby="contact-services-hint contact-services-error">
+              <legend class="field__label">What do you need?</legend>
+              <p class="field__hint" id="contact-services-hint">Tick as many as you like.</p>
+              <div class="choices">
+                <label class="choice choice--check"><input type="checkbox" name="services" value="Branding"><span>Branding</span></label>
+                <label class="choice choice--check"><input type="checkbox" name="services" value="Content"><span>Content</span></label>
+                <label class="choice choice--check"><input type="checkbox" name="services" value="Website"><span>Website</span></label>
+                <label class="choice choice--check"><input type="checkbox" name="services" value="Marketing"><span>Marketing</span></label>
+                <label class="choice choice--check choice--all"><input type="checkbox" name="services-all" value="all"><span>Let’s do it all</span></label>
+              </div>
+              <p class="field__error" id="contact-services-error" hidden></p>
+            </fieldset>
+
+            <div class="contact__actions">
+              <button class="button button--primary" type="submit">
+                Send Enquiry
+                <svg class="button__icon button__icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
+              </button>
+              <p class="contact__note">This opens your email app with your details filled in, ready to send to hello@headloaders.in.</p>
+            </div>
+            <p class="contact__status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg class="site-footer__arcs" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <path d="M400 20 A380 380 0 0 0 20 400" />
+      <path d="M400 110 A290 290 0 0 0 110 400" />
+      <path d="M400 200 A200 200 0 0 0 200 400" />
+    </svg>
+
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="#top" aria-label="Headloaders Media Productions, back to top">
+          <img src="assets/images/logo-primary.png" width="619" height="142" alt="" loading="lazy" decoding="async">
+        </a>
+        <p class="site-footer__about">A full-service creative agency that brings together strategy, design, media and production to build brands that stand out.</p>
+        <p class="site-footer__promise">Complete Branding <em>— Online &amp; Offline</em></p>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Contact</h2>
+        <ul class="site-footer__list" role="list">
+          <li><a href="tel:+919567947333">+91 95679 47333</a></li>
+          <li><a href="mailto:hello@headloaders.in">hello@headloaders.in</a></li>
+          <li><a href="https://www.headloaders.in">www.headloaders.in</a></li>
+          <li><a href="https://www.instagram.com/headloaders.inc/" rel="noopener">@headloaders.inc</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Where We Work</h2>
+        <ul class="site-footer__list" role="list">
+          <li>Kerala</li>
+          <li>India</li>
+          <li>The UAE</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© 2026 Headloaders Media Productions</p>
+      <a class="site-footer__top" href="#top">Back to top
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+      </a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* Brand tokens, copied from BRAND_RULES.md section 8. The only file with hex codes. */
+:root {
+  --hl-orange: #FF8A00;
+  --hl-black: #000000;
+  --hl-white: #FFFFFF;
+  --hl-charcoal: #1A1A1A;
+  --hl-grey: #6B6B6B;
+  --hl-light-grey: #E5E5E5;
+  --hl-cream: #FFF3E0;
+
+  --hl-font-heading: "Montserrat", sans-serif;
+  --hl-font-body: "Inter", sans-serif;
+
+  --hl-radius-card: 24px;
+  --hl-radius-tile: 16px;
+  --hl-logo-min-width: 120px;
+}

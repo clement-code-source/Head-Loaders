@@ -1,0 +1,92 @@
+.scroll-hero {
+  --scroll-length: 400vh;   /* taller = slower animation */
+  --light: #fdfdfd;         /* matches the video's background, keep in sync */
+  position: relative;
+  height: var(--scroll-length);
+  background: #000;
+}
+
+.scroll-hero__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--light);
+}
+
+.scroll-hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.scroll-hero__intro,
+.scroll-hero__outro {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.scroll-hero__intro { top: 11%; color: #111; }
+
+.scroll-hero__outro {
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.scroll-hero h1,
+.scroll-hero h2 {
+  margin: 0 auto;
+  max-width: 16ch;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.scroll-hero h1 { max-width: none; }
+
+.scroll-hero__outro p {
+  margin: 20px auto 32px;
+  max-width: 40ch;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: #d6d0cc;
+}
+
+.scroll-hero__outro a {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 6px;
+  background: #fff;
+  color: #111;
+  font-weight: 600;
+  text-decoration: none;
+}
+.scroll-hero__outro a:hover { background: #ffd9bd; }
+.scroll-hero__outro a:focus-visible { outline: 3px solid #ff7a1a; outline-offset: 3px; }
+
+/* Visitors who ask for less motion get a still camera, then the closing copy below it. */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hero { height: auto; }
+  .scroll-hero__sticky { position: relative; height: auto; padding-top: 100svh; }
+  .scroll-hero__canvas { height: 100svh; }
+  .scroll-hero__intro { top: 11svh; }
+  .scroll-hero__outro {
+    position: relative;
+    top: auto;
+    transform: none;
+    padding: 120px 24px;
+    background: #000;
+    opacity: 1;
+    visibility: visible;
+  }
+}

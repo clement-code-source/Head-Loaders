@@ -1,0 +1,1765 @@
+/* Fonts: weight ranges match rule T2 */
+@font-face {
+  font-family: "Montserrat";
+  src: url("../assets/fonts/montserrat-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  --gutter: clamp(24px, 6vw, 104px);
+
+  margin: 0;
+  background: var(--hl-black);
+  color: var(--hl-white);
+  font: 400 1.0625rem/1.6 var(--hl-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--hl-orange);
+  outline-offset: 4px;
+}
+
+/* Orange headline bar (T6, S8) */
+.bar {
+  width: 56px;
+  height: 8px;
+  background: var(--hl-orange);
+}
+
+/* Buttons (I1, I2, S6) */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid;
+  border-radius: var(--hl-radius-tile);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.button__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 160ms ease;
+}
+
+.button--primary {
+  border-color: var(--hl-orange);
+  background: var(--hl-orange);
+  color: var(--hl-black);
+}
+
+.button--secondary {
+  border-color: var(--hl-white);
+  background: var(--hl-black);
+  color: var(--hl-white);
+}
+
+.button--secondary .button__icon {
+  color: var(--hl-orange);
+}
+
+.button--primary:hover {
+  border-color: var(--hl-white);
+  background: var(--hl-white);
+}
+
+.button--primary:hover .button__icon--arrow {
+  transform: translateX(4px);
+}
+
+.button--secondary:hover {
+  border-color: var(--hl-orange);
+  background: var(--hl-charcoal);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+/* Header */
+.site-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px var(--gutter);
+}
+
+.site-header__logo {
+  flex: none;
+  width: clamp(var(--hl-logo-min-width), 40vw, 208px);
+}
+
+.site-header__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.site-header__contact {
+  padding-block: 12px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-header__contact:hover {
+  color: var(--hl-orange);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+}
+
+.hero__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100svh, 640px);
+  overflow: hidden;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px var(--gutter) 88px;
+}
+
+.hero__title,
+.hero__opening-title {
+  font: 700 clamp(2.125rem, 4.4vw, 3.75rem)/1.05 var(--hl-font-heading);
+  letter-spacing: -0.025em;
+}
+
+.hero__line {
+  display: block;
+  text-wrap: balance;
+}
+
+.hero__title em,
+.hero__opening-title em {
+  color: var(--hl-orange);
+  font-style: normal;
+}
+
+.hero .bar {
+  margin-block: 28px 24px;
+}
+
+.hero__subheadline {
+  font: 500 1.125rem/1.4 var(--hl-font-heading);
+  text-wrap: balance;
+}
+
+.hero__text {
+  max-width: min(27em, 40vw);
+  margin-top: 10px;
+  color: var(--hl-light-grey);
+  font-size: 0.9375rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* Orange corner glow behind the camera (C7, S10) */
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 100% 100%,
+    color-mix(in srgb, var(--hl-orange) 75%, transparent),
+    color-mix(in srgb, var(--hl-orange) 28%, transparent) 30%,
+    transparent 62%
+  );
+}
+
+/* The still camera, used without the scroll animation */
+.hero__camera {
+  position: absolute;
+  top: 54%;
+  right: 1.5vw;
+  width: min(48vw, 112svh);
+  transform: translateY(-50%);
+}
+
+.hero__camera img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* Only used by the scroll animation */
+.hero__opening,
+.hero__shade {
+  display: none;
+}
+
+/* Scroll animation. The class is set on <html> in index.html, and hero-scroll.js removes
+   it if the animation can't run, which leaves the still hero above.
+   Opening: heading and floating camera. After the lens: header and main content. */
+.hero-scroll .hero {
+  --scroll-distance: 300lvh; /* higher = slower animation */
+
+  /* After the animation the hero rests for 30lvh, then the next section slides over it for
+     100lvh. The negative margin creates that overlap; hero-scroll.js reads it. */
+  height: calc(var(--stage-height, 100lvh) + var(--scroll-distance) + 130lvh);
+  margin-bottom: -100lvh;
+}
+
+.hero-scroll .hero__stage {
+  position: sticky;
+  /* on very short screens, pin once the buttons at the bottom are in view */
+  top: min(0px, 100lvh - var(--stage-height, 100lvh));
+  min-height: 100lvh;
+}
+
+/* Dims the hero while the next section slides over it (usp-scroll.js). It sits below the
+   header because the logo may not be faded (L4). */
+.hero-scroll .hero__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--hl-black);
+  opacity: var(--dim, 0);
+  pointer-events: none;
+}
+
+.hero-scroll .site-header {
+  z-index: 3;
+}
+
+.hero-scroll .site-header,
+.hero-scroll .hero__content {
+  visibility: hidden;
+}
+
+.hero-scroll .hero__opening {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  padding-inline: var(--gutter);
+}
+
+.hero-scroll .hero__opening .bar {
+  margin-bottom: 0;
+}
+
+/* Where the camera floats before scrolling. hero-scroll.js starts from this box. */
+.hero-scroll .hero__camera {
+  position: absolute;
+  top: 50svh;
+  right: 2vw;
+  width: min(56vw, 125svh);
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+}
+
+.hero-scroll .hero__canvas {
+  display: block;
+}
+
+.hero-scroll .hero.is-ready .hero__camera {
+  visibility: hidden;
+}
+
+/* Black overlay that keeps the logo and text readable over the lens glow (L4, P5) */
+.hero-scroll .hero__shade {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background:
+    linear-gradient(to top, var(--hl-black), transparent 24%),
+    linear-gradient(to right, var(--hl-black) 40%, transparent 85%),
+    linear-gradient(
+      to bottom,
+      var(--hl-black),
+      color-mix(in srgb, var(--hl-black) 62%, transparent) 25% 66%,
+      transparent
+    );
+  opacity: 0;
+}
+
+/* After the lens: headline on the left, details on the right */
+@media (min-width: 861px) {
+  .hero-scroll .hero__content {
+    display: grid;
+    grid-template-columns: auto minmax(0, 28rem);
+    align-content: center;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .hero-scroll .hero__lead .bar {
+    margin-bottom: 0;
+  }
+
+  .hero-scroll .hero__text {
+    max-width: none;
+  }
+}
+
+/* Beside the still camera, the longer headline wraps instead of running over it */
+@media (min-width: 861px) {
+  html:not(.hero-scroll) .hero__title {
+    max-width: 44vw;
+  }
+}
+
+/* Phones and narrow tablets: the camera sits below the text */
+@media (max-width: 860px) {
+  .hero__content {
+    flex: none;
+    padding-block: 24px 32px;
+  }
+
+  .hero__text {
+    max-width: 27em;
+  }
+
+  .hero__camera {
+    position: relative;
+    top: auto;
+    right: auto;
+    order: 1;
+    align-self: center;
+    width: min(100vw, 560px);
+    margin-block: auto;
+    padding-bottom: 24px;
+    transform: none;
+  }
+
+  .hero-scroll .hero__opening {
+    justify-content: flex-start;
+    padding-top: 14svh;
+  }
+
+  .hero-scroll .hero__camera {
+    top: 64svh;
+    right: 50%;
+    width: min(104vw, 640px, 78svh);
+    transform: translate(50%, -50%);
+  }
+
+  .hero-scroll .hero__content {
+    flex: 1;
+  }
+
+  .hero-scroll .hero__shade {
+    background:
+      linear-gradient(to top, var(--hl-black), transparent 20%),
+      linear-gradient(to bottom, var(--hl-black) 62%, transparent);
+  }
+}
+
+@media (max-width: 520px) {
+  .site-header {
+    padding-block: 24px;
+  }
+
+  .site-header__contact {
+    display: none;
+  }
+
+  .hero__details {
+    align-self: stretch;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+  }
+}
+
+/* Outline icons: white in Our USP, approved by the owner (S6) */
+.icon {
+  display: block;
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: var(--hl-white);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Our USP. --panel goes from 1 to 0 as the section slides over the hero: it starts as a
+   rounded panel with a thin light edge and ends square and full width. */
+.usp {
+  --panel: 0;
+
+  position: relative;
+  z-index: 1; /* slides over the hero */
+  overflow: hidden;
+  /* orange corner glow (C7, S10); the top stays black to meet the hero without an edge */
+  background: radial-gradient(
+    circle at 100% 100%,
+    color-mix(in srgb, var(--hl-orange) 38%, transparent),
+    transparent min(46vw, 560px)
+  ) var(--hl-black);
+  border-radius: calc(var(--panel) * 56px) calc(var(--panel) * 56px) 0 0;
+}
+
+.usp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-top: 1px solid var(--hl-light-grey);
+  border-radius: inherit;
+  opacity: var(--panel);
+  pointer-events: none;
+}
+
+.usp__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(36px, 6.5vh, 64px);
+  min-height: 100svh;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 56px var(--gutter);
+}
+
+.usp__title {
+  font: 700 clamp(2rem, 4vw, 3.5rem)/1.1 var(--hl-font-heading);
+  letter-spacing: -0.025em;
+}
+
+.usp__title em {
+  color: var(--hl-orange);
+  font-style: normal;
+}
+
+.usp__header .bar {
+  margin-block: 20px;
+}
+
+.usp__subheadline {
+  font: 500 1.25rem/1.4 var(--hl-font-heading);
+  text-wrap: balance;
+}
+
+.usp__cards {
+  --card-gap: 24px;
+
+  display: grid;
+  grid-template-columns: 1fr var(--card-gap) 1fr var(--card-gap) 1fr;
+}
+
+/* Cards (S5) */
+.usp__card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 28px;
+  border: 1px solid var(--hl-light-grey);
+  border-radius: var(--hl-radius-card);
+  background: var(--hl-black);
+  text-align: center;
+}
+
+.usp__card-title {
+  margin-top: 20px;
+  color: var(--hl-cream);
+  font: 700 1.375rem/1.25 var(--hl-font-heading);
+  letter-spacing: -0.01em;
+}
+
+.usp__card-text {
+  max-width: 17em;
+  margin-top: 10px;
+  color: var(--hl-light-grey);
+  text-wrap: balance;
+}
+
+.usp__plus {
+  z-index: 3;
+  display: grid;
+  place-self: center;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: calc((var(--card-gap) - 40px) / 2);
+  border-radius: 50%;
+  background: var(--hl-orange);
+}
+
+.usp__plus svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--hl-black);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.usp__points {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.usp__point {
+  --line: 1;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 12px;
+  color: var(--hl-cream);
+  font: 700 1.125rem/1.3 var(--hl-font-heading);
+  text-align: center;
+}
+
+.usp__nowrap {
+  display: block;
+}
+
+/* Thin dividers (S7). --line is animated by usp-scroll.js. */
+.usp__point + .usp__point::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--hl-white) 45%, transparent);
+  transform: scaleY(var(--line));
+}
+
+@media (max-width: 860px) {
+  .usp__inner {
+    gap: 48px;
+    min-height: 0;
+    padding-block: 80px;
+  }
+
+  .usp__cards {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto var(--card-gap) auto var(--card-gap) auto;
+  }
+
+  .usp__points {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 40px;
+  }
+
+  .usp__point:nth-child(3)::before {
+    content: none;
+  }
+}
+
+/* Why Us */
+.why__stage {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fine dark grain (S10) */
+.why__panel,
+.why__reasons {
+  position: relative;
+  background: var(--hl-black) url("../assets/images/grain.webp") 0 0 / 192px;
+}
+
+.why__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  gap: 24px 48px;
+  align-items: center;
+  min-height: 100svh;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 56px var(--gutter);
+}
+
+.why__title {
+  /* 30vh keeps both lines in view on short windows */
+  font: 700 clamp(5.5rem, min(17vw, 30vh), 15rem)/0.95 var(--hl-font-heading);
+  letter-spacing: -0.05em;
+}
+
+.why__line {
+  display: block;
+  width: max-content;
+}
+
+/* Orange outline. The black fill hides the inner half of the stroke, and the lines where
+   letter shapes overlap. */
+.why__outline {
+  position: relative;
+  color: var(--hl-black);
+  font-style: normal;
+  -webkit-text-stroke: 4px var(--hl-orange);
+  paint-order: stroke fill;
+}
+
+/* Solid copy that fills the outline from left to right. why-scroll.js animates --fill. */
+.why__fill {
+  position: absolute;
+  inset: 0 -0.1em 0 -0.05em;
+  padding-left: 0.05em;
+  color: var(--hl-orange);
+  clip-path: inset(-10% calc(100% - var(--fill, 0) * 100%) -10% 0);
+}
+
+.why__lead .bar {
+  margin-top: 32px;
+}
+
+.why__text {
+  color: var(--hl-cream);
+  font-size: 1.25rem;
+}
+
+/* The six reasons: one row each, with the text lined up under the paragraph above */
+.why__reasons {
+  padding-block: 24px 128px;
+  pointer-events: auto;
+}
+
+.why__list {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  list-style: none;
+}
+
+.why__reason {
+  --line: 1;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  gap: 12px 48px;
+  align-items: center;
+  padding-block: 36px;
+}
+
+/* Thin dividers (S7). --line is animated by why-scroll.js. */
+.why__reason::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: color-mix(in srgb, var(--hl-white) 28%, transparent);
+  transform: scaleX(var(--line));
+  transform-origin: 0 50%;
+}
+
+.why__reason-title {
+  font: 700 clamp(1.5rem, 2.6vw, 2.25rem)/1.2 var(--hl-font-heading);
+  letter-spacing: -0.025em;
+}
+
+.why__reason-text {
+  color: var(--hl-light-grey);
+  text-wrap: balance;
+}
+
+.why__lens {
+  display: none;
+}
+
+/* Lens opening: Our USP holds still, then Why Us opens over it in a growing circle.
+   usp-scroll.js adds .is-scrolly when animation is available. */
+.usp-to-why.is-scrolly {
+  --usp-hold: 0lvh;     /* extra scroll for the cards; higher = slower */
+  --lens-open: 120lvh;  /* scroll while the lens opens; higher = slower */
+  --why-hold: 80lvh;    /* scroll while the headline fills in */
+}
+
+.is-scrolly .usp {
+  position: sticky;
+  top: min(0px, 100lvh - var(--usp-height, 100lvh));
+}
+
+.is-scrolly .usp__inner {
+  min-height: 100lvh;
+}
+
+.is-scrolly .why {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(var(--usp-hold) - 100lvh);
+  pointer-events: none; /* Our USP shows through until the lens opens */
+}
+
+.is-scrolly .why__track {
+  height: calc(100lvh + var(--lens-open) + var(--why-hold));
+}
+
+.is-scrolly .why__stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+}
+
+.is-scrolly .why__panel {
+  height: 100%;
+  clip-path: circle(0);
+  pointer-events: auto;
+}
+
+.is-scrolly .why__inner {
+  height: 100%;
+  min-height: 0;
+}
+
+/* Rings from the logo: white, orange, orange with black gaps (S2) */
+.is-scrolly .why__lens {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.why__lens-gap {
+  fill: var(--hl-black);
+}
+
+.why__ring {
+  fill: none;
+  stroke: var(--hl-orange);
+}
+
+.why__ring--outer {
+  stroke: var(--hl-white);
+}
+
+@media (min-width: 861px) and (min-height: 660px) {
+  .usp-to-why.is-scrolly {
+    --usp-hold: 130lvh;
+  }
+}
+
+@media (max-width: 860px) {
+  .why__inner {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 32px;
+  }
+
+  .why__text {
+    max-width: 24rem;
+  }
+
+  .why__reasons {
+    padding-block: 0 80px;
+  }
+
+  .why__reason {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 28px;
+  }
+
+  .why__reason-text {
+    max-width: 24rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button__icon {
+    transition: none;
+  }
+
+  .button:active,
+  .button--primary:hover .button__icon--arrow {
+    transform: none;
+  }
+}
+
+/* ---------- Our Work: twist scroll gallery ---------- */
+
+/* Orange corner glow (S10, C7). Without the scroll version, the cards sit in a grid. */
+.work {
+  --card: clamp(220px, min(26vw, 40vh), 360px);
+
+  position: relative;
+  overflow: clip;
+  background: var(--hl-black);
+}
+
+/* The glow fades out before the stage's top and bottom edges, so nothing cuts it off */
+.work__stage {
+  background: radial-gradient(55% 48% at 100% 52%, color-mix(in srgb, var(--hl-orange) 24%, transparent), transparent);
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 96px var(--gutter) 128px;
+}
+
+.work__header {
+  max-width: 34rem;
+}
+
+.work__title {
+  font: 700 clamp(2rem, 4vw, 3.5rem)/1.1 var(--hl-font-heading);
+  letter-spacing: -0.025em;
+}
+
+.work__title em {
+  color: var(--hl-orange);
+  font-style: normal;
+}
+
+.work__header .bar {
+  margin-block: 20px;
+}
+
+.work__text {
+  color: var(--hl-cream);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.work__ribbon {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Card (S5) holding a photo with rounded corners (P3) */
+.work__card {
+  --shade: 0;
+
+  position: relative;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--hl-light-grey);
+  border-radius: var(--hl-radius-card);
+  background: var(--hl-black);
+}
+
+.work__card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--hl-radius-tile);
+}
+
+.work__card--tall img {
+  object-position: 50% 70%;
+}
+
+.work__card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 6px 4px;
+}
+
+.work__client {
+  font: 700 1.125rem/1.25 var(--hl-font-heading);
+}
+
+.work__type {
+  color: var(--hl-light-grey);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.work__progress {
+  display: none;
+}
+
+/* ---- Scroll version (work-scroll.js adds .is-twisting) ----
+   The cards sit on a ribbon that twists past the middle of the screen. Each card turns
+   away and tilts as it leaves the centre. */
+.work.is-twisting .work__track {
+  height: calc(100lvh + 7 * 55lvh);
+}
+
+.work.is-twisting .work__stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  max-width: none;
+  padding: clamp(32px, 7vh, 72px) var(--gutter) 0;
+  perspective: 1400px;
+}
+
+.work.is-twisting .work__header {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.work.is-twisting .work__text {
+  max-width: 22rem;
+}
+
+.work.is-twisting .work__ribbon {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 0;
+  height: 0;
+  margin: 0;
+  transform-style: preserve-3d;
+}
+
+.work.is-twisting .work__item {
+  position: absolute;
+  left: calc(var(--card) / -2);
+  top: calc(var(--card) * -0.6);
+  width: var(--card);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Cards away from the centre darken (P5 black overlay), and only the centre card's
+   caption shows */
+.work.is-twisting .work__card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--hl-black);
+  opacity: var(--shade);
+  pointer-events: none;
+}
+
+.work.is-twisting .work__card figcaption {
+  opacity: calc(1 - var(--shade) * 3);
+}
+
+.work.is-twisting .work__progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 5vh, 48px);
+  translate: -50% 0;
+  color: var(--hl-light-grey);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+
+.work__count {
+  white-space: nowrap;
+}
+
+.work__current {
+  color: var(--hl-white);
+}
+
+/* Thin white line with an orange fill (S7) */
+.work__meter {
+  position: relative;
+  width: 120px;
+  height: 2px;
+  background: color-mix(in srgb, var(--hl-white) 28%, transparent);
+}
+
+.work__meter-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--hl-orange);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+}
+
+@media (min-width: 861px) {
+  /* Header on the left, ribbon centred lower down */
+  .work.is-twisting .work__ribbon {
+    top: 60%;
+  }
+}
+
+@media (max-width: 860px) {
+  .work {
+    --card: min(64vw, 42vh, 320px);
+  }
+
+  .work__stage {
+    padding-block: 72px 88px;
+  }
+
+  .work.is-twisting .work__ribbon {
+    top: 64%;
+  }
+}
+
+@media (max-width: 860px) and (max-height: 700px) {
+  .work.is-twisting .work__text {
+    display: none;
+  }
+}
+
+/* ---------- Brands We've Worked With: logo marquee ---------- */
+
+/* Without the scroll version, the logos sit in a centred, wrapping block */
+.brands {
+  padding-block: clamp(56px, 9vh, 96px);
+  background: var(--hl-black);
+}
+
+.brands__header {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.brands__title {
+  font: 700 clamp(1.5rem, 2.2vw, 2rem)/1.15 var(--hl-font-heading);
+  letter-spacing: -0.025em;
+}
+
+.brands__title em {
+  color: var(--hl-orange);
+  font-style: normal;
+}
+
+.brands__header .bar {
+  width: 32px;
+  height: 6px;
+  margin-block: 12px;
+}
+
+.brands__text {
+  max-width: 27rem;
+  color: var(--hl-cream);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  line-height: 1.6;
+}
+
+/* The logo band. Two thin white lines (S7) frame it; brands-scroll.js parts them like a
+   letterbox opening by animating --open from 0 to 1. */
+.brands__frame {
+  --open: 1;
+
+  position: relative;
+  margin-top: clamp(36px, 6vh, 56px);
+}
+
+.brands__frame::before,
+.brands__frame::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--hl-white) 22%, transparent);
+  transform: scaleX(var(--lines, 1));
+}
+
+.brands__frame::before {
+  top: calc((1 - var(--open)) * 50%);
+}
+
+.brands__frame::after {
+  bottom: calc((1 - var(--open)) * 50%);
+}
+
+.brands__screen {
+  display: grid;
+  gap: clamp(20px, 3.5vh, 32px);
+  padding-block: clamp(28px, 4.5vh, 40px);
+  clip-path: inset(calc((1 - var(--open)) * 50%) 0);
+}
+
+.brands__row {
+  display: flex;
+  justify-content: center;
+}
+
+.brands__track {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 32px 64px;
+  margin: 0;
+  padding: 0 var(--gutter);
+  list-style: none;
+}
+
+.brands__item img {
+  display: block;
+  width: auto;
+  height: clamp(28px, 2.6vw, 38px);
+  max-width: none;
+  opacity: 0.62;
+  transition: opacity 0.3s ease;
+}
+
+.brands__item img:hover {
+  opacity: 1;
+}
+
+/* ---- Moving version (brands-scroll.js adds .is-moving and copies each list) ---- */
+.brands.is-moving .brands__row {
+  justify-content: flex-start;
+  overflow: hidden;
+  /* Logos fade out at both sides */
+  mask-image: linear-gradient(90deg, transparent, var(--hl-black) 12%, var(--hl-black) 88%, transparent);
+}
+
+.brands.is-moving .brands__track {
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 0;
+  animation: brands-slide var(--slide-time, 40s) linear infinite;
+}
+
+.brands.is-moving .brands__item {
+  padding-inline: clamp(22px, 3vw, 40px);
+}
+
+.brands.is-moving .brands__row--reverse .brands__track {
+  animation-direction: reverse;
+}
+
+/* Hold still while a logo is pointed at */
+.brands.is-moving .brands__row:hover .brands__track {
+  animation-play-state: paused;
+}
+
+@keyframes brands-slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (max-width: 860px) {
+  .brands__item img {
+    height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brands__item img {
+    transition: none;
+  }
+}
+
+/* ---------- Let's Talk: character, speech bubble and enquiry form ---------- */
+
+.contact {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(56px, 9vh, 96px);
+  background: var(--hl-black);
+}
+
+/* Signature arcs (S1, S2) cropped by the bottom-left corner: white outside, then orange */
+.contact__arcs {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(46vw, 520px);
+  height: auto;
+  pointer-events: none;
+}
+
+.contact__arc {
+  fill: none;
+  stroke: var(--hl-orange);
+  stroke-width: 26;
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--draw, 0);
+}
+
+.contact__arc--outer {
+  stroke: var(--hl-white);
+}
+
+.contact__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  gap: 40px clamp(32px, 5vw, 80px);
+  max-width: 1200px;
+  align-items: end;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* The character, with the bubble beside his face. Bubble positions are shares of the
+   character image, so the tail's tip stays by his mouth at every size. */
+.contact__speaker {
+  display: flex;
+  align-items: flex-end;
+  min-height: 400px;
+  padding-bottom: 28px; /* room for the caption */
+}
+
+.contact__figure {
+  position: relative;
+  width: min(62%, 320px);
+}
+
+.contact__character {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Very small caption under the character, in wide-spaced capitals (T7). The owner asked
+   for it smaller than the usual 0.875rem minimum. */
+.contact__caption {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--hl-black); /* keeps it readable where it crosses the arcs */
+  color: var(--hl-light-grey);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.contact__bubble {
+  position: absolute;
+  left: 67%;
+  bottom: 40%;
+  width: 76%;
+  height: auto;
+  overflow: visible;
+  transform-origin: 10% 96%; /* the tail's tip, so it grows out of his mouth */
+  animation: bubble-float 3.2s ease-in-out infinite;
+}
+
+.contact__cloud {
+  fill: var(--hl-black);
+  stroke: var(--hl-orange);
+  stroke-width: 12;
+  stroke-linejoin: round;
+}
+
+.contact__sparks path {
+  fill: none;
+  stroke: var(--hl-orange);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--draw, 0);
+}
+
+.contact__say {
+  fill: var(--hl-white);
+  font: 700 92px var(--hl-font-heading);
+  letter-spacing: -0.02em;
+}
+
+@keyframes bubble-float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+.contact__title {
+  font: 700 clamp(1.75rem, 3vw, 2.5rem)/1.1 var(--hl-font-heading);
+  letter-spacing: -0.025em;
+}
+
+.contact__title em {
+  color: var(--hl-orange);
+  font-style: normal;
+}
+
+.contact__panel .bar {
+  width: 44px;
+  height: 6px;
+  margin-block: 16px;
+}
+
+.contact__text {
+  color: var(--hl-cream);
+  font-size: 0.9375rem;
+}
+
+/* ---- Form ---- */
+.contact__form {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Labels: Inter SemiBold */
+.field__label {
+  padding: 0;
+  color: var(--hl-white);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field__hint {
+  margin-top: -4px;
+  color: var(--hl-light-grey);
+  font-size: 0.875rem;
+}
+
+.field__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.9375rem;
+  border: 1px solid var(--hl-grey);
+  border-radius: var(--hl-radius-tile);
+  background: var(--hl-charcoal);
+  color: var(--hl-white);
+  font: inherit;
+  transition: border-color 160ms ease;
+}
+
+.field__input:hover {
+  border-color: var(--hl-light-grey);
+}
+
+.field__input:focus-visible {
+  border-color: var(--hl-orange);
+}
+
+/* Errors use an icon and words, not red (I4) */
+.field.has-error .field__input {
+  border-color: var(--hl-orange);
+}
+
+.field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--hl-cream);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.field__error[hidden] {
+  display: none;
+}
+
+.field__error::before {
+  content: "!";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--hl-orange);
+  border-radius: 50%;
+  color: var(--hl-orange);
+  font: 700 0.75rem/1 var(--hl-font-heading);
+}
+
+/* Region and service choices: pills with the real input kept for keyboards and screen
+   readers. Picked pills turn orange with black text (C9). */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 15px;
+  border: 1px solid var(--hl-grey);
+  border-radius: 999px;
+  background: var(--hl-charcoal);
+  color: var(--hl-light-grey);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+/* Tick boxes show an empty square that fills with a tick */
+.choice--check span::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
+}
+
+.choice:hover span {
+  border-color: var(--hl-light-grey);
+  color: var(--hl-white);
+}
+
+.choice input:checked + span {
+  border-color: var(--hl-orange);
+  background: var(--hl-orange);
+  color: var(--hl-black);
+}
+
+.choice--check input:checked + span::before {
+  border-color: var(--hl-black);
+  background: var(--hl-black);
+}
+
+/* The tick, drawn in orange on the black box */
+.choice--check input:checked + span::after {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 50%;
+  width: 5px;
+  height: 9px;
+  border: solid var(--hl-orange);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-62%) rotate(45deg);
+}
+
+.choice input:focus-visible + span {
+  outline: 3px solid var(--hl-orange);
+  outline-offset: 3px;
+}
+
+.field--choices.has-error .choice span {
+  border-color: var(--hl-orange);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 8px;
+}
+
+.contact__actions .button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.contact__note {
+  flex: 1 1 14rem;
+  color: var(--hl-light-grey);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.contact__status {
+  color: var(--hl-cream);
+  font-weight: 500;
+}
+
+.contact__status:empty {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .contact__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  }
+}
+
+@media (max-width: 860px) {
+  .contact__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact__speaker {
+    order: -1;
+    min-height: 0;
+  }
+
+  .contact__figure {
+    width: min(54%, 240px);
+  }
+
+  /* On phones the form sits at the bottom, so the arcs move to the top-left corner,
+     behind the character, and stay clear of the text (S3) */
+  .contact__arcs {
+    top: 0;
+    bottom: auto;
+    width: min(70vw, 300px);
+    transform: scaleY(-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__bubble {
+    animation: none;
+  }
+
+  .field__input,
+  .choice span {
+    transition: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  position: relative;
+  overflow: clip;
+  padding: clamp(48px, 8vh, 80px) 0 28px;
+  border-top: 1px solid color-mix(in srgb, var(--hl-white) 18%, transparent); /* thin white line (S7) */
+  background: var(--hl-black);
+  font-size: 0.9375rem;
+}
+
+/* Background arcs in charcoal, cropped by the bottom-right corner (S1, S3) */
+.site-footer__arcs {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(40vw, 380px);
+  height: auto;
+  pointer-events: none;
+}
+
+.site-footer__arcs path {
+  fill: none;
+  stroke: var(--hl-charcoal);
+  stroke-width: 28;
+}
+
+.site-footer__inner,
+.site-footer__bottom {
+  position: relative;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 40px clamp(32px, 5vw, 80px);
+}
+
+/* Primary logo on black, at least 120px wide, with clear space around it (L1–L3) */
+.site-footer__logo {
+  display: inline-block;
+  width: 168px;
+  padding-block: 8px;
+}
+
+.site-footer__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.site-footer__about {
+  max-width: 26rem;
+  margin-top: 16px;
+  color: var(--hl-light-grey);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.site-footer__promise {
+  margin-top: 16px;
+  font: 500 0.9375rem/1.4 var(--hl-font-heading);
+}
+
+.site-footer__promise em {
+  color: var(--hl-orange);
+  font-style: normal;
+}
+
+.site-footer__heading {
+  margin-bottom: 14px;
+  font: 700 1rem/1.25 var(--hl-font-heading);
+}
+
+.site-footer__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  color: var(--hl-light-grey);
+  list-style: none;
+}
+
+.site-footer a {
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.site-footer__list a:hover,
+.site-footer__top:hover {
+  color: var(--hl-orange);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: clamp(40px, 7vh, 64px);
+  padding-top: 20px;
+  color: var(--hl-light-grey);
+  font-size: 0.875rem;
+}
+
+/* A thin line above the bottom row, inside the gutters */
+.site-footer__bottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  right: var(--gutter);
+  height: 1px;
+  background: color-mix(in srgb, var(--hl-white) 18%, transparent);
+}
+
+.site-footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 10px;
+  font-weight: 600;
+}
+
+.site-footer__top svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 860px) {
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer a {
+    transition: none;
+  }
+}
