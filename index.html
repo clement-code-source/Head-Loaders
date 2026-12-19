@@ -25,6 +25,7 @@
   <script src="js/why-scroll.js" defer></script>
   <script src="js/work-scroll.js" defer></script>
   <script src="js/brands-scroll.js" defer></script>
+  <script src="js/form-config.js" defer></script>
   <script src="js/contact.js" defer></script>
 </head>
 <body id="top">
@@ -376,8 +377,10 @@
                 Send Enquiry
                 <svg class="button__icon button__icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
               </button>
-              <p class="contact__note">This opens your email app with your details filled in, ready to send to hello@headloaders.in.</p>
+              <p class="contact__note">Your enquiry comes straight to our team at hello@headloaders.in.</p>
             </div>
+            <!-- Spam trap: hidden from people, often ticked by bots. Web3Forms ignores those. -->
+            <input class="contact__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
             <p class="contact__status" role="status"></p>
           </form>
         </div>

@@ -1807,6 +1807,31 @@ a {
   display: none;
 }
 
+/* A failed send uses the same "!" icon as the field errors (I4: no red) */
+.contact__status.is-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.contact__status.is-error::before {
+  content: "!";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--hl-orange);
+  border-radius: 50%;
+  color: var(--hl-orange);
+  font: 700 0.75rem/1 var(--hl-font-heading);
+}
+
+.contact__form .button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
 @media (max-width: 1100px) {
   .contact__inner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);

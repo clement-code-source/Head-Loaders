@@ -1,6 +1,7 @@
 /* Let's Talk: enquiry form and entrance animation.
-   The form has no server behind it yet. When it is filled in correctly, it opens the
-   visitor's email app with the enquiry written out, addressed to hello@headloaders.in.
+   A correctly filled-in form is sent through Web3Forms, which emails it to the inbox its
+   access key belongs to (key in form-config.js). Without a key, or if Web3Forms can't be
+   reached, the visitor can still send it from their own email app.
    The entrance (GSAP + ScrollTrigger) draws the corner arcs, raises the character and
    pops the speech bubble out of his mouth. With reduced motion everything simply shows. */
 (() => {
@@ -8,8 +9,15 @@
   if (!section) return;
 
   const EMAIL = 'hello@headloaders.in';
+  const ENDPOINT = 'https://api.web3forms.com/submit';
+  const KEY = ((window.HEADLOADERS_FORM || {}).web3formsKey || '').trim();
   const form = section.querySelector('.contact__form');
   const status = section.querySelector('.contact__status');
+  const note = section.querySelector('.contact__note');
+  const submit = form.querySelector('button[type="submit"]');
+  const submitLabel = submit.firstChild; // the text before the arrow icon
+
+  if (!KEY) note.textContent = `This opens your email app with your details filled in, ready to send to ${EMAIL}.`;
   const say = section.querySelector('.contact__say');
   const services = [...form.querySelectorAll('input[name="services"]')];
   const all = form.querySelector('input[name="services-all"]');
@@ -69,27 +77,76 @@
     if (fields[key] && fields[key].el.closest('.field').classList.contains('has-error')) validate(key);
   });
 
-  form.addEventListener('submit', (event) => {
+  function setStatus(message, isError = false) {
+    status.textContent = message;
+    status.classList.toggle('is-error', isError);
+  }
+
+  function setSending(sending) {
+    submit.disabled = sending;
+    submit.setAttribute('aria-busy', String(sending));
+    submitLabel.textContent = sending ? 'Sending… ' : 'Send Enquiry ';
+  }
+
+  function openEmailApp(enquiry) {
+    const body = Object.entries(enquiry).map(([label, value]) => `${label}: ${value}`).join('\n');
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`New enquiry from ${enquiry.Name}`)}&body=${encodeURIComponent(body)}`;
+  }
+
+  async function sendWithWeb3Forms(enquiry) {
+    const response = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: KEY,
+        subject: `New enquiry from ${enquiry.Name}`,
+        from_name: 'Headloaders website',
+        botcheck: form.elements.botcheck.checked,
+        ...enquiry,
+      }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) throw new Error(result.message || `Status ${response.status}`);
+  }
+
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (submit.disabled) return;
     const bad = Object.keys(fields).filter((key) => !validate(key));
     if (bad.length) {
-      status.textContent = '';
+      setStatus('');
       fields[bad[0]].el.focus();
       return;
     }
 
     const name = form.elements.name.value.trim();
-    const needs = all.checked ? 'Everything: branding, content, website and marketing' : services.filter((s) => s.checked).map((s) => s.value).join(', ');
-    const body = [
-      `Name: ${name}`,
-      `Phone: ${form.elements.phone.value.trim()}`,
-      `Region: ${form.elements.region.value}`,
-      `Looking for: ${needs}`,
-    ].join('\n');
+    const enquiry = {
+      Name: name,
+      Phone: form.elements.phone.value.trim(),
+      Region: form.elements.region.value,
+      'Looking for': all.checked ? 'Everything: branding, content, website and marketing' : services.filter((s) => s.checked).map((s) => s.value).join(', '),
+    };
 
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`New enquiry from ${name}`)}&body=${encodeURIComponent(body)}`;
-    status.textContent = `Thanks, ${name}! Your email app should now open with your enquiry. Press send there and we’ll be in touch.`;
-    sayThanks();
+    if (!KEY) {
+      openEmailApp(enquiry);
+      setStatus(`Thanks, ${name}! Your email app should now open with your enquiry. Press send there and we’ll be in touch.`);
+      sayThanks();
+      return;
+    }
+
+    setSending(true);
+    setStatus('Sending your enquiry…');
+    try {
+      await sendWithWeb3Forms(enquiry);
+      form.reset();
+      setStatus(`Thanks, ${name}! We’ve got your enquiry and will call you back soon.`);
+      sayThanks();
+    } catch (error) {
+      console.warn('Enquiry not sent:', error);
+      setStatus(`Sorry, your enquiry didn’t send. Please try again, or email us at ${EMAIL}.`, true);
+    } finally {
+      setSending(false);
+    }
   });
 
   /* ---- Motion ---- */
