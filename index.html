@@ -16,6 +16,9 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/hero-scroll.js" defer></script>
+  <script src="js/hero-orbit.js" defer></script>
+  <script src="js/page-scroll.js" defer></script>
+  <script src="js/site-nav.js" defer></script>
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="js/usp-scroll.js" defer></script>
@@ -25,6 +28,25 @@
   <script src="js/contact.js" defer></script>
 </head>
 <body id="top">
+  <header class="site-nav is-waiting">
+    <nav class="site-nav__inner" aria-label="Main">
+      <a class="site-nav__logo" href="#top" aria-label="Headloaders Media Productions, back to top">
+        <img src="assets/images/logo-primary.png" width="619" height="142" alt="">
+      </a>
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu">Menu</button>
+      <div class="site-nav__menu" id="site-nav-menu">
+        <span class="site-nav__marker" aria-hidden="true"></span>
+        <ul class="site-nav__links">
+          <li><a class="site-nav__link" href="#usp">Our USP</a></li>
+          <li><a class="site-nav__link" href="#why">Why Us</a></li>
+          <li><a class="site-nav__link" href="#work">Our Work</a></li>
+          <li><a class="site-nav__link" href="#brands">Brands</a></li>
+          <li><a class="site-nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
   <main>
     <div class="hero" data-frames="assets/images/hero-camera" data-frame-count="121">
       <div class="hero__stage">
@@ -37,6 +59,11 @@
         <div class="hero__shade" aria-hidden="true"></div>
 
         <div class="hero__opening">
+          <div class="hero__orbit" aria-hidden="true">
+            <img class="hero__object hero__object--lens" src="assets/images/hero-objects/lens.webp" width="720" height="470" alt="" decoding="async">
+            <img class="hero__object hero__object--film" src="assets/images/hero-objects/film-strip.webp" width="720" height="478" alt="" decoding="async">
+            <img class="hero__object hero__object--mic" src="assets/images/hero-objects/microphone.webp" width="355" height="498" alt="" decoding="async">
+          </div>
           <p class="hero__opening-title">
             <span class="hero__line">Let’s Frame</span>
             <span class="hero__line"><em>Your Brand.</em></span>
@@ -44,12 +71,6 @@
           <div class="bar" aria-hidden="true"></div>
         </div>
 
-        <header class="site-header">
-          <a class="site-header__logo" href="/" aria-label="Headloaders Media Productions, home">
-            <img src="assets/images/logo-primary.png" width="619" height="142" alt="">
-          </a>
-          <a class="site-header__contact" href="mailto:hello@headloaders.in">hello@headloaders.in</a>
-        </header>
 
         <div class="hero__content">
           <div class="hero__lead">
@@ -79,7 +100,7 @@
 
     <!-- Our USP stays in place while the lens opens over it -->
     <div class="usp-to-why">
-      <section class="usp" aria-labelledby="usp-title">
+      <section class="usp" id="usp" aria-labelledby="usp-title">
         <div class="usp__inner">
           <div class="usp__header">
             <h2 class="usp__title" id="usp-title">Our <em>USP.</em></h2>
@@ -128,7 +149,7 @@
         </div>
       </section>
 
-      <section class="why" aria-labelledby="why-title">
+      <section class="why" id="why" aria-labelledby="why-title">
         <div class="why__track">
           <div class="why__stage">
             <svg class="why__lens" aria-hidden="true" focusable="false">
@@ -183,7 +204,7 @@
       </section>
     </div>
 
-    <section class="work" aria-labelledby="work-title">
+    <section class="work" id="work" aria-labelledby="work-title">
       <div class="work__track">
         <div class="work__stage">
           <div class="work__header">
@@ -251,7 +272,7 @@
       </div>
     </section>
 
-    <section class="brands" aria-labelledby="brands-title">
+    <section class="brands" id="brands" aria-labelledby="brands-title">
       <div class="brands__header">
         <h2 class="brands__title" id="brands-title">Brands We’ve <em>Worked With.</em></h2>
         <div class="bar" aria-hidden="true"></div>

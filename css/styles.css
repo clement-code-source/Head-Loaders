@@ -122,37 +122,237 @@ a {
   transform: scale(0.98);
 }
 
-/* Header */
-.site-header {
+/* Site nav: a full-width bar over the hero that condenses into a pill once the page
+   moves on, with an orange marker on the section being read (site-nav.js) */
+.site-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 28px var(--gutter) 0;
+  pointer-events: none;
+  transition: padding 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Hidden while the hero opening plays; site-nav.js fades it in with the hero content */
+.hero-scroll .site-nav.is-waiting {
+  visibility: hidden;
+}
+
+.site-nav__inner {
   position: relative;
-  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  padding: 32px var(--gutter);
+  width: 100%;
+  max-width: 100%;
+  padding: 8px 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  pointer-events: auto;
+  transition:
+    max-width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    padding 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.4s ease,
+    border-color 0.4s ease;
 }
 
-.site-header__logo {
+.site-nav__logo {
   flex: none;
-  width: clamp(var(--hl-logo-min-width), 40vw, 208px);
+  display: block;
+  width: clamp(var(--hl-logo-min-width), 40vw, 184px);
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.site-header__logo img {
+.site-nav__logo img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.site-header__contact {
-  padding-block: 12px;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  text-decoration: none;
+.site-nav__menu {
+  position: relative;
 }
 
-.site-header__contact:hover {
+.site-nav__links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font: 600 0.875rem/1.5 var(--hl-font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.site-nav__link:hover {
   color: var(--hl-orange);
+}
+
+/* Black on the orange marker (C9) */
+.site-nav__link[aria-current="true"],
+.site-nav__link[aria-current="true"]:hover {
+  color: var(--hl-black);
+}
+
+.site-nav__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--marker-width, 0);
+  height: var(--marker-height, 0);
+  border-radius: 999px;
+  background: var(--hl-orange);
+  opacity: 0;
+  transform: translate(var(--marker-x, 0), var(--marker-y, 0));
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.3s ease;
+}
+
+.site-nav__marker.is-on {
+  opacity: 1;
+}
+
+.site-nav__toggle {
+  display: none;
+}
+
+/* Condensed: a small, see-through pill. A light blur keeps the links readable over
+   photos; the logo stays at its 120px minimum (L2). */
+.site-nav.is-condensed {
+  padding-top: 12px;
+}
+
+.site-nav.is-condensed .site-nav__inner {
+  max-width: 660px;
+  gap: 20px;
+  padding: 4px 4px 4px 20px;
+  border-color: color-mix(in srgb, var(--hl-light-grey) 18%, transparent);
+  background: color-mix(in srgb, var(--hl-black) 28%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.site-nav.is-condensed .site-nav__logo {
+  width: var(--hl-logo-min-width);
+}
+
+.site-nav.is-condensed .site-nav__links {
+  gap: 0;
+}
+
+.site-nav.is-condensed .site-nav__link {
+  padding: 7px 14px;
+  transition: padding 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s ease;
+}
+
+/* Phones: logo and a Menu button; the links drop down in a card */
+@media (max-width: 860px) {
+  .site-nav {
+    padding-top: 20px;
+  }
+
+  .site-nav.is-condensed {
+    padding-top: 12px;
+  }
+
+  .site-nav.is-condensed .site-nav__inner {
+    max-width: 100%;
+    padding: 4px 4px 4px 18px;
+  }
+
+  .site-nav.is-condensed .site-nav__link {
+    padding: 12px 18px;
+  }
+
+  .site-nav.is-condensed .site-nav__toggle {
+    padding: 8px 18px;
+  }
+
+  .site-nav__toggle {
+    display: block;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid var(--hl-white);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--hl-white);
+    font: 600 0.875rem/1.5 var(--hl-font-body);
+    cursor: pointer;
+  }
+
+  .site-nav__toggle[aria-expanded="true"] {
+    border-color: var(--hl-orange);
+    background: var(--hl-orange);
+    color: var(--hl-black);
+  }
+
+  .site-nav__menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    left: 0;
+    padding: 8px;
+    border: 1px solid color-mix(in srgb, var(--hl-light-grey) 22%, transparent);
+    border-radius: var(--hl-radius-card);
+    background: var(--hl-charcoal);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
+  }
+
+  .site-nav.is-open .site-nav__menu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .site-nav__links {
+    flex-direction: column;
+  }
+
+  .site-nav__link {
+    padding: 12px 18px;
+    font-size: 1rem;
+  }
+
+  /* The open menu card stays solid so its links are easy to read */
+  .site-nav__menu {
+    background: var(--hl-charcoal);
+  }
+
+  .site-nav__marker {
+    display: none;
+  }
+
+  .site-nav__link[aria-current="true"] {
+    background: var(--hl-orange);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav,
+  .site-nav__inner,
+  .site-nav__logo,
+  .site-nav__marker,
+  .site-nav__menu {
+    transition: none;
+  }
 }
 
 /* Hero */
@@ -176,7 +376,7 @@ a {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding: 24px var(--gutter) 88px;
+  padding: 120px var(--gutter) 88px; /* room for the fixed site nav */
 }
 
 .hero__title,
@@ -291,39 +491,78 @@ a {
   pointer-events: none;
 }
 
-.hero-scroll .site-header {
-  z-index: 3;
-}
-
-.hero-scroll .site-header,
 .hero-scroll .hero__content {
   visibility: hidden;
 }
 
+/* Opening: the headline sits in the middle of the screen, with the camera, lens, film
+   strip and mic circling it (hero-orbit.js) */
 .hero-scroll .hero__opening {
   position: absolute;
   inset: 0 0 auto;
   z-index: 1;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   height: 100svh;
-  padding-inline: var(--gutter);
+  padding: 0 var(--gutter);
+  text-align: center;
+}
+
+.hero-scroll .hero__opening-title,
+.hero-scroll .hero__opening .bar {
+  position: relative;
+  z-index: 1; /* always in front of the circling objects */
 }
 
 .hero-scroll .hero__opening .bar {
   margin-bottom: 0;
 }
 
-/* Where the camera floats before scrolling. hero-scroll.js starts from this box. */
+.hero__orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__object {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--object-width, 200px);
+  height: auto;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--hl-black) 70%, transparent));
+}
+
+.hero__object--film {
+  --object-width: clamp(150px, 15vw, 270px);
+}
+
+.hero__object--lens {
+  --object-width: clamp(140px, 13vw, 240px);
+}
+
+/* The mic is black on black, so a soft orange rim glow picks it out */
+.hero__object--mic {
+  --object-width: clamp(70px, 6.4vw, 118px);
+
+  filter:
+    drop-shadow(0 0 10px color-mix(in srgb, var(--hl-orange) 45%, transparent))
+    drop-shadow(0 18px 24px color-mix(in srgb, var(--hl-black) 70%, transparent));
+}
+
+/* The camera's resting box, centred on the screen. hero-orbit.js carries it round the
+   ring from here, and hero-scroll.js starts the zoom from wherever it is. */
 .hero-scroll .hero__camera {
   position: absolute;
   top: 50svh;
-  right: 2vw;
-  width: min(56vw, 125svh);
+  right: 50%;
+  width: min(28vw, 46svh);
   margin: 0;
   padding: 0;
-  transform: translateY(-50%);
+  transform: translate(50%, -50%);
 }
 
 .hero-scroll .hero__canvas {
@@ -402,14 +641,25 @@ a {
   }
 
   .hero-scroll .hero__opening {
-    justify-content: flex-start;
-    padding-top: 14svh;
+    justify-content: center;
+  }
+
+  .hero__object--film {
+    --object-width: 108px;
+  }
+
+  .hero__object--lens {
+    --object-width: 96px;
+  }
+
+  .hero__object--mic {
+    --object-width: 50px;
   }
 
   .hero-scroll .hero__camera {
-    top: 64svh;
+    top: 50svh;
     right: 50%;
-    width: min(104vw, 640px, 78svh);
+    width: min(58vw, 260px);
     transform: translate(50%, -50%);
   }
 
@@ -425,14 +675,6 @@ a {
 }
 
 @media (max-width: 520px) {
-  .site-header {
-    padding-block: 24px;
-  }
-
-  .site-header__contact {
-    display: none;
-  }
-
   .hero__details {
     align-self: stretch;
   }
@@ -741,8 +983,8 @@ a {
    usp-scroll.js adds .is-scrolly when animation is available. */
 .usp-to-why.is-scrolly {
   --usp-hold: 0lvh;     /* extra scroll for the cards; higher = slower */
-  --lens-open: 120lvh;  /* scroll while the lens opens; higher = slower */
-  --why-hold: 80lvh;    /* scroll while the headline fills in */
+  --lens-open: 80lvh;   /* scroll while the lens opens; higher = slower */
+  --why-hold: 50lvh;    /* scroll while the headline fills in */
 }
 
 .is-scrolly .usp {
@@ -806,7 +1048,7 @@ a {
 
 @media (min-width: 861px) and (min-height: 660px) {
   .usp-to-why.is-scrolly {
-    --usp-hold: 130lvh;
+    --usp-hold: 80lvh;
   }
 }
 
@@ -949,7 +1191,7 @@ a {
    The cards sit on a ribbon that twists past the middle of the screen. Each card turns
    away and tilts as it leaves the centre. */
 .work.is-twisting .work__track {
-  height: calc(100lvh + 7 * 55lvh);
+  height: calc(100lvh + 7 * 38lvh); /* 38lvh of scroll per card; higher = slower */
 }
 
 .work.is-twisting .work__stage {
@@ -1078,7 +1320,8 @@ a {
 
 /* Without the scroll version, the logos sit in a centred, wrapping block */
 .brands {
-  padding-block: clamp(56px, 9vh, 96px);
+  /* Extra room above and below, to separate it from Our Work and the contact section */
+  padding-block: clamp(200px, 32vh, 340px);
   background: var(--hl-black);
 }
 
@@ -1089,7 +1332,7 @@ a {
 }
 
 .brands__title {
-  font: 700 clamp(2rem, 3.4vw, 3rem)/1.1 var(--hl-font-heading);
+  font: 700 clamp(2.25rem, 4.6vw, 4.25rem)/1.05 var(--hl-font-heading);
   letter-spacing: -0.025em;
 }
 
@@ -1099,16 +1342,16 @@ a {
 }
 
 .brands__header .bar {
-  width: 48px;
-  height: 7px;
-  margin-block: 18px;
+  width: 56px;
+  height: 8px;
+  margin-block: 24px;
 }
 
 .brands__text {
-  max-width: 34rem;
+  max-width: 40rem;
   color: var(--hl-cream);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.55;
   line-height: 1.6;
 }
 
@@ -1142,8 +1385,8 @@ a {
 
 .brands__screen {
   display: grid;
-  gap: clamp(20px, 3.5vh, 32px);
-  padding-block: clamp(28px, 4.5vh, 40px);
+  gap: clamp(40px, 8vh, 80px);
+  padding-block: clamp(56px, 10vh, 104px);
   clip-path: inset(calc((1 - var(--open)) * 50%) 0);
 }
 
@@ -1166,7 +1409,7 @@ a {
 .brands__item img {
   display: block;
   width: auto;
-  height: clamp(28px, 2.6vw, 38px);
+  height: clamp(34px, 3.2vw, 48px);
   max-width: none;
   opacity: 0.62;
   transition: opacity 0.3s ease;
@@ -1213,7 +1456,7 @@ a {
 
 @media (max-width: 860px) {
   .brands__item img {
-    height: 28px;
+    height: 32px;
   }
 }
 

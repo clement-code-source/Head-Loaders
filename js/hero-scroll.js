@@ -23,7 +23,8 @@
   const glow = hero.querySelector('.hero__glow');
   const shade = hero.querySelector('.hero__shade');
   const opening = hero.querySelector('.hero__opening');
-  const content = [hero.querySelector('.site-header'), hero.querySelector('.hero__content')];
+  // The site nav (site-nav.js) follows .hero__content in by itself
+  const content = [hero.querySelector('.site-header'), hero.querySelector('.hero__content')].filter(Boolean);
   const count = Number(hero.dataset.frameCount);
   const size = matchMedia('(max-width: 860px)').matches ? 'mobile' : 'desktop';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -98,10 +99,17 @@
     const endH = coverW * ratio;
     const endY = (h - endH) / 2;
 
-    const x = mix(start.x, endX, t);
-    const y = mix(start.y, endY, t);
-    const width = mix(start.w, endW, t);
-    const height = mix(start.w * ratio, endH, t);
+    // hero-orbit.js may carry the floating camera round the headline. The zoom then starts
+    // from wherever it is, and still ends exactly where it always has.
+    const orbit = hero.orbit || { x: 0, y: 0, scale: 1 };
+    const fromW = start.w * orbit.scale;
+    const fromX = start.x + (start.w - fromW) / 2 + orbit.x;
+    const fromY = start.y + ((start.w - fromW) * ratio) / 2 + orbit.y;
+
+    const x = mix(fromX, endX, t);
+    const y = mix(fromY, endY, t);
+    const width = mix(fromW, endW, t);
+    const height = mix(fromW * ratio, endH, t);
 
     // The floating settles as the camera grows.
     const turn = (now / 1000 / FLOAT_SECONDS) * Math.PI * 2;
@@ -244,8 +252,10 @@
      carry on into the next section. Dragging the scrollbar still scrubs as before. */
   const GLIDE_SECONDS = 1.6;
   const SETTLE_MS = 220;  // quiet time after a glide before scrolling is handed back
+  const SETTLE_MAX_MS = 450; // never hold scrolling longer than this after a glide ends
   let glide = 0;          // requestAnimationFrame id while gliding
   let lockedUntil = 0;
+  let glideEndedAt = -Infinity;
   let touchY = null;
 
   const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -254,6 +264,9 @@
     const distance = hero.offsetHeight - layout.height - layout.after;
     return hero.offsetTop + Math.max(0, distance);
   }
+
+  // page-scroll.js stops its eased scrolling here, so it never leaves the hero half open
+  hero.openingEnd = () => (hero.classList.contains('is-ready') && layout ? openingEnd() : null);
 
   function glideTo(y) {
     const from = scrollY;
@@ -264,6 +277,7 @@
       scrollTo(0, from + (y - from) * easeInOut(t));
       lockedUntil = now + SETTLE_MS;
       glide = t < 1 ? requestAnimationFrame(step) : 0;
+      if (!glide) glideEndedAt = now;
     };
     glide = requestAnimationFrame(step);
   }
@@ -271,8 +285,12 @@
   // Returns true when the input was taken over (or swallowed) by the glide.
   function steer(direction) {
     if (!hero.classList.contains('is-ready') || !layout) return false;
-    if (glide || performance.now() < lockedUntil) {
-      lockedUntil = performance.now() + SETTLE_MS;
+    // Swallow trackpad momentum during the glide and just after it. A new swipe can keep
+    // the quiet timer from running out, so the hold also ends SETTLE_MAX_MS after the glide.
+    const now = performance.now();
+    if (glide) return true;
+    if (now < lockedUntil && now - glideEndedAt < SETTLE_MAX_MS) {
+      lockedUntil = now + SETTLE_MS;
       return true;
     }
     const top = hero.offsetTop;
